@@ -5,10 +5,6 @@ body {
 }
 
 @media only screen and (max-width: 800px) {
-	html {
-		font-size: 10px;
-	}
-
 	code.block {
 		overflow-x: auto;
 	}
@@ -130,13 +126,13 @@ a {
 
 .member {
 	margin-bottom: 0.6em;
-	font-size: 1.4em;
+	font-size: 1.14em;
 	overflow-wrap: break-word;
 }
 
 .class-header, .page-header {
 	margin-bottom: 0.5em;
-	font-size: 2em;
+	font-size: 1.5em;
 }
 
 .function-header {
@@ -145,7 +141,7 @@ a {
 
 .param-name {
 	margin-bottom: 0.3em;
-	font-size: 1.2em;
+	font-size: 1em;
 }
 
 .param-wrapper {
@@ -163,11 +159,11 @@ a {
 }
 
 .function-wrapper .header {
-	font-size: 1.4em;
+	font-size: 1.14em;
 }
 
 .header {
-	font-size: 2em;
+	font-size: 1.63em;
 	border-bottom: 1px var(--accent-1) solid;
 }
 
@@ -199,7 +195,7 @@ code.block button {
 	border: none;
 	color: var(--text-color);
 	font-weight: bold;
-	font-size: 2em;
+	font-size: 1.6260162601626016em;
 	right: 0.5em;
 	top: 0.3em;
 	cursor: pointer;
@@ -213,12 +209,11 @@ code.block button:hover {
 
 .desc {
 	font-family: var(--text-font);
-	font-size: 1.23rem;
 	color: var(--text-color);
 }
 
 .subclass {
-	font-size: 1.2em;
+	font-size: 1em;
 }
 
 td, th {
