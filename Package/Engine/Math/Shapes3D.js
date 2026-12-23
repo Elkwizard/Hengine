@@ -913,9 +913,9 @@ class Prism extends Polyhedron {
 	 */
 	expand(displacement) {
 		return Prism.fromRanges(
-			this.xRange.expand(displacement),
-			this.yRange.expand(displacement),
-			this.zRange.expand(displacement)
+			this.xRange.get().expand(displacement),
+			this.yRange.get().expand(displacement),
+			this.zRange.get().expand(displacement)
 		);
 	}
 	containsPoint(point) {

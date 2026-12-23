@@ -80,18 +80,6 @@ class Range {
 			Number.clamp(this.max, range.min, range.max)
 		);
 	}
-	/**
-	 * Returns a copy of the range with the minimum and maximum moved outwards by a given displacement.
-	 * @param Number displacement | The amount to move the minimum and maximum outwards by. Negative values will decrease the size of the range
-	 * @return Range
-	 */
-	expand(displacement) {
-		const { middle } = this;
-		return new Range(
-			Math.min(this.min - displacement, middle),
-			Math.max(this.max + displacement, middle)
-		);
-	}
 	fromIntervalValue(interval) {
 		return (this.max - this.min) * interval + this.min;
 	}
@@ -132,12 +120,16 @@ class Range {
 		return this.max >= r.min && r.max >= this.min;
 	}
 	/**
-	 * Increases the size of the range by evenly moving both bounds away from the center.
-	 * @param Number padding | The amount to change each bound by. For example, a padding value of 10 will increase the length of the range by 20
+	 * Expands the range by moving the minimum and maximum outwards by a given displacement.
+	 * Returns the caller.
+	 * @param Number displacement | The amount to move the minimum and maximum outwards by. Negative values will decrease the size of the range
+	 * @return Range
 	 */
 	expand(padding) {
-		this.min -= padding;
-		this.max += padding;
+		const { middle } = this;
+		this.min = Math.min(this.min - padding, middle);
+		this.max = Math.max(this.max + padding, middle);
+		return this;
 	}
 	get(result = new Range()) {
 		result._min = this.min;
@@ -664,8 +656,8 @@ class Rect extends Polygon {
 	 */
 	expand(displacement) {
 		return Rect.fromRanges(
-			this.xRange.expand(displacement),
-			this.yRange.expand(displacement)
+			this.xRange.get().expand(displacement),
+			this.yRange.get().expand(displacement)
 		);
 	}
 	cullBox(box) {
