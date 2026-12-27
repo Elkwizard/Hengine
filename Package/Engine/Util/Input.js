@@ -713,8 +713,8 @@ class Controllers {
 				handler.disconnect();
 				this.activeHandlers.delete(index);
 			} else {
-				const index = this.gamepads.indexOf(index);
-				if (index > -1) this.gamepads.splice(index, 1);
+				const position = this.gamepads.indexOf(index);
+				if (position > -1) this.gamepads.splice(position, 1);
 			}
 		});
 	}
