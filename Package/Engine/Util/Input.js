@@ -707,13 +707,13 @@ class Controllers {
 			this.tryResolve();
 		});
 
-		window.addEventListener("gamepaddisconnected", ({ gamepad: { index } }) => {
-			if (this.activeHandlers.has(index)) {
-				const handler = this.activeHandlers.get(index);
+		window.addEventListener("gamepaddisconnected", ({ gamepad }) => {
+			if (this.activeHandlers.has(gamepad.index)) {
+				const handler = this.activeHandlers.get(gamepad.index);
 				handler.disconnect();
-				this.activeHandlers.delete(index);
+				this.activeHandlers.delete(gamepad.index);
 			} else {
-				const index = this.gamepads.indexOf(index);
+				const index = this.gamepads.indexOf(gamepad.index);
 				if (index > -1) this.gamepads.splice(index, 1);
 			}
 		});
