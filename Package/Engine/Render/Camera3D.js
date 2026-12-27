@@ -50,7 +50,7 @@ class Lens {
 		return this.createProjection(height / width);
 	}
 	/**
-	 * Returns the World-Space direction of the ray under a given pixel.
+	 * Returns the World-Space direction of the ray under a given Screen-Space pixel.
 	 * The returned vector is normalized.
 	 * @param Vector2 position | The pixel coordinates
 	 * @return Vector3
@@ -67,6 +67,20 @@ class Lens {
 		const toFarPosition = farPosition.minus(this.camera.position);
 
 		return toFarPosition.normalize();
+	}
+	/**
+	 * Returns the Screen-Space pixel corresponding to a given World-Space position.
+	 * @param Vector3 position | The World-Space location to project
+	 * @return Vector2
+	 */
+	project(position) {
+		this.cacheScreen();
+		const product = this.pcMatrix.times(new Vector4(...position, 1));
+		return this.viewport.fromUV(
+			new Vector2(...product)
+				.over(2 * product.w)
+				.plus(0.5)
+		);
 	}
 	/**
 	 * Configures the lens to use a perspective projection.
