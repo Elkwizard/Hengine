@@ -6,6 +6,7 @@
  * @prop<immutable> Frustum screen | The World-Space frustum of the lens. This only updates when `.cacheScreen()` is called
  * @prop<immutable> LensAlignment alignment | The area of the screen rendered to by the lens
  * @prop<immutable> Rect uvBox | The region of the screen that the lens renders to, in normalized UV coordinates (0-1 on both axes)
+ * @prop<immutable> Rect viewport | The Screen-Space region of the screen that the lens renders to
  */
 class Lens {
 	/**
