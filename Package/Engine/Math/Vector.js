@@ -155,6 +155,33 @@ class Vector extends Operable {
 		return a.minus(b).sqrMag;
 	}
 	/**
+	 * Interpolates between two vectors, such that the magnitude and the angle of the direction are interpolated linearly.
+	 * @param Vector a | The start of the interpolation
+	 * @param Vector b | The end of the interpolation
+	 * @param Number t | The interpolation parameter, on [0, 1]
+	 * @return Vector
+	 */
+	static slerp(a, b, t) {
+		const magA = a.mag;
+		const magB = b.mag;
+		const cos = a.dot(b) / (magA * magB);
+		const theta = Math.acos(cos);
+		const x = Math.cos(theta * t);
+		const coX = 1 - x ** 2;
+		let result;
+		if (cos ** 2 === 1) {
+			const y = Math.sqrt(coX);
+			const normalizedA = a.times(1 / magA);
+			result = normalizedA.times(x)
+				.add(normalizedA.normal.mul(y));
+		} else {
+			const y = Math.sqrt(coX / (1 - cos ** 2));
+			result = a.times((x - cos * y) / magA)
+				.add(b.times(y / magB));
+		}
+		return result.times(Number.lerp(magA, magB, t));
+	}
+	/**
 	 * Returns the size of the vector type.
 	 * @return Number
 	 */

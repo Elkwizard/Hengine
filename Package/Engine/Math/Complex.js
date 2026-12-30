@@ -276,6 +276,20 @@ class Quaternion extends Complex {
 		const phi = angle / 2;
 		return new Quaternion(Math.cos(phi), axis.times(Math.sin(phi)));
 	}
+	/**
+	 * Interpolates smoothly between quaternions, such that interpolating between two rotations gives no unrelated intermediate rotations.
+	 * @param Quaternion a | The starting quaternion
+	 * @param Quaternion b | The ending quaternion
+	 * @param Number t | The interpolation parameter, on [0, 1].
+	 */
+	static slerp(a, b, t) {
+		const { x, y, z, w } = Vector4.slerp(
+			new Vector4(a.real, ...a.imaginary),
+			new Vector4(b.real, ...b.imaginary),
+			t
+		);
+		return new Quaternion(x, new Vector3(y, z, w));
+	}
 	static log(a) {
 		return new Quaternion(Math.log(a.norm), a.angle.over(2));
 	}
