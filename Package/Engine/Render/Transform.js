@@ -169,9 +169,12 @@ class Transform {
 	 * @return Transform
 	 */
 	static combine(a, b) {
-		const position = a.localToGlobal(b.position);
-		const rotation = a.rotation + b.rotation;
-		return new this(position, rotation);
+		a.syncMatrix();
+		b.syncMatrix();
+		return new this(
+			a.localToGlobal(b.position),
+			b.complex.times(a.complex).angle
+		);
 	}
 	/**
 	 * Linearly interpolates between two transforms.
@@ -181,9 +184,11 @@ class Transform {
 	 * @return Transform
 	 */
 	static lerp(a, b, t) {
+		a.syncMatrix();
+		b.syncMatrix();
 		return new this(
 			this.Vector.lerp(a.position, b.position, t),
-			this.Complex.slerp(a.rotation, b.rotation, t)
+			this.Complex.slerp(a.complex, b.complex, t).angle
 		);
 	}
 	/**
