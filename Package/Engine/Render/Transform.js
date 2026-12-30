@@ -171,7 +171,20 @@ class Transform {
 	static combine(a, b) {
 		const position = a.localToGlobal(b.position);
 		const rotation = a.rotation + b.rotation;
-		return new Transform(position, rotation);
+		return new this(position, rotation);
+	}
+	/**
+	 * Linearly interpolates between two transforms.
+	 * @param Transform a | The starting transform
+	 * @param Transform b | The ending transform
+	 * @param Number t | The interpolation parameter, on [0, 1]
+	 * @return Transform
+	 */
+	static lerp(a, b, t) {
+		return new this(
+			this.Vector.lerp(a.position, b.position, t),
+			this.Complex.slerp(a.rotation, b.rotation, t)
+		);
 	}
 	/**
 	 * @name static fromRigidMatrix

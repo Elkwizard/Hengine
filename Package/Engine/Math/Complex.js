@@ -166,6 +166,7 @@ class Complex extends MathObject {
 	 * @param Complex a | The starting complex number
 	 * @param Complex b | The ending complex number
 	 * @param Number t | The interpolation parameter, on [0, 1].
+	 * @return Complex
 	 */
 	static slerp(a, b, t) {
 		a = a.vector;
