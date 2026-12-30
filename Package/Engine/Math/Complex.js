@@ -50,6 +50,9 @@ class Complex extends MathObject {
 	get inverse() {
 		return this.conjugate;
 	}
+	get vector() {
+		return new Vector2(this.real, this.imaginary);
+	}
 	get(result = this.constructor.zero) {
 		result.real = this.real;
 		result.imaginary = this.imaginary.get();
@@ -115,6 +118,9 @@ class Complex extends MathObject {
 			result
 		);
 	}
+	static fromVector(vector) {
+		return new Complex(vector.x, vector.y);
+	}
 	/**
 	 * Returns a unit complex number with a given angle to the real axis.
 	 * @param Number angle | The argument of the number to create
@@ -154,6 +160,19 @@ class Complex extends MathObject {
 	 */
 	static polar(θ, r = 1) {
 		return this.fromRotation(θ).mul(r);
+	}
+	/**
+	 * Interpolates smoothly between complex numbers, such that interpolating between two rotations gives no unrelated intermediate rotations.
+	 * @param Complex a | The starting complex number
+	 * @param Complex b | The ending complex number
+	 * @param Number t | The interpolation parameter, on [0, 1].
+	 */
+	static slerp(a, b, t) {
+		a = a.vector;
+		b = b.vector;
+		return this.fromVector(
+			a.constructor.slerp(a, b, t)
+		);
 	}
 	static get zero() {
 		return new this(0);
@@ -195,6 +214,14 @@ class Quaternion extends Complex {
 		const { mag } = this.imaginary;
 		const phi = Math.atan2(mag, this.real);
 		return this.imaginary.over(mag || 1).mul(phi * 2);
+	}
+	get vector() {
+		return new Vector4(
+			this.real,
+			this.imaginary.x,
+			this.imaginary.y,
+			this.imaginary.z
+		);
 	}
 	times(other, dst = new Quaternion()) {
 		if (typeof other === "number") {
@@ -276,19 +303,11 @@ class Quaternion extends Complex {
 		const phi = angle / 2;
 		return new Quaternion(Math.cos(phi), axis.times(Math.sin(phi)));
 	}
-	/**
-	 * Interpolates smoothly between quaternions, such that interpolating between two rotations gives no unrelated intermediate rotations.
-	 * @param Quaternion a | The starting quaternion
-	 * @param Quaternion b | The ending quaternion
-	 * @param Number t | The interpolation parameter, on [0, 1].
-	 */
-	static slerp(a, b, t) {
-		const { x, y, z, w } = Vector4.slerp(
-			new Vector4(a.real, ...a.imaginary),
-			new Vector4(b.real, ...b.imaginary),
-			t
+	static fromVector(vector) {
+		return new Quaternion(
+			vector.x,
+			new Vector3(vector.y, vector.z, vector.w)
 		);
-		return new Quaternion(x, new Vector3(y, z, w));
 	}
 	static log(a) {
 		return new Quaternion(Math.log(a.norm), a.angle.over(2));

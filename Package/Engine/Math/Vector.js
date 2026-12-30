@@ -165,8 +165,8 @@ class Vector extends Operable {
 		const magA = a.mag;
 		const magB = b.mag;
 		const cos = a.dot(b) / (magA * magB);
-		const theta = Math.acos(cos);
-		const x = Math.cos(theta * t);
+		const theta = Math.acos(Number.clamp(cos, -1, 1));
+		const x = Number.clamp(Math.cos(theta * t), -1, 1);
 		const coX = 1 - x ** 2;
 		let result;
 		if (cos ** 2 === 1) {
@@ -831,7 +831,19 @@ class Vector4 extends Vector {
 		this.z = z;
 		this.w = w;
 	}
-	
+	/**
+	 * Returns a vector which is perpendicular to the caller.
+	 * This is not guaranteed to have any other properties.
+	 * @return Vector4
+	 */
+	get normal() {
+		const { normalized } = this;
+		const result = Vector4.left.without(normalized);
+		const mag = result.mag;
+		if (mag.equals(0))
+			return Vector4.down.without(normalized).normalized;
+		return result.div(mag);
+	}
 	/**
 	 * @name rotate[UV]
 	 * @name_subs UV: XY, XZ, XW, YZ, YW, ZW
