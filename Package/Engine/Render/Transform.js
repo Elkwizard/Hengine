@@ -324,13 +324,15 @@ class Transform3D extends Transform {
 		renderer.restore();
 	}
 	static fromRigidMatrix(matrix) {
-		const { right, forward, zero } = Vector3;
+		const { right, down, forward, zero } = Vector3;
 		const position = matrix.times(zero);
 		const globalRight = matrix.times(right).minus(position);
+		const globalDown = matrix.times(down).minus(position);
 		const globalForward = matrix.times(forward).minus(position);
 		const firstAngle = right.angleTo(globalRight);
-		const secondAngle = forward.rotated(firstAngle).angleTo(globalForward);
-		const rotation = Vector3.composeRotations([firstAngle, secondAngle]);
+		const secondAngle = down.rotated(firstAngle).angleTo(globalDown);
+		const thirdAngle = forward.rotated(firstAngle).rotated(secondAngle).angleTo(globalForward);
+		const rotation = Vector3.composeRotations([firstAngle, secondAngle, thirdAngle]);
 		return new Transform3D(position, rotation);
 	}
 }
