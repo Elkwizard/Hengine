@@ -166,11 +166,14 @@ class Complex extends MathObject {
 	 * @param Complex a | The starting complex number
 	 * @param Complex b | The ending complex number
 	 * @param Number t | The interpolation parameter, on [0, 1].
+	 * @param Boolean/null short? | If true, the interpolation is guaranteed to follow the shortest path between rotations. If false, the interpolation is guaranteed to follow the longest path. Both of these cases may lead to one of the end points not being truly equal to `a` or `b`, though they will represent equivalent rotations. Specifying null will directly interpolate between the quaternions, ignoring their interpretation as rotations. Default is true. 
 	 * @return Complex
 	 */
-	static slerp(a, b, t) {
+	static slerp(a, b, t, short = true) {
 		a = a.vector;
 		b = b.vector;
+		if (short !== null && (a.dot(b) < 0) === short)
+			b.invert();
 		return this.fromVector(
 			a.constructor.slerp(a, b, t)
 		);
